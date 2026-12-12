@@ -1,0 +1,1 @@
+{"description":"Cinderhand — a roguelike deckbuilder: nine rooms of ash, a hand of cards, telegraphed enemy intents, and the Ashen King. For the make.fun roguelike deckbuilder bounty.","license":"MIT","name":"cinderhand-roguelike","private":true,"scripts":{"build":"node main.ts","serve":"node serve.ts"},"type":"module","version":"1.0.0"}
