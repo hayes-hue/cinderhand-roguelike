@@ -9,9 +9,9 @@
 export const CARDS = {
   // ---- starter deck ----
   strike:    { name: 'Ember Strike', cost: 1, type: 'Attack', rarity: 'starter', target: 'enemy', art: 'sword',  dmg: 6,  up: { dmg: 9 } },
-  guard:     { name: 'Ash Guard',    cost: 1, type: 'Skill',  rarity: 'starter', target: 'self',  art: 'shield', block: 5, up: { block: 8 } },
+  guard:     { name: 'Ash Guard',    cost: 1, type: 'Skill',  rarity: 'starter', target: 'self',  art: 'shield', block: 6, up: { block: 9 } },
   kindle:    { name: 'Kindle',       cost: 0, type: 'Skill',  rarity: 'starter', target: 'self',  art: 'flame',  draw: 1, energy: 0, exhaust: true, up: { draw: 2 } },
-  bash:      { name: 'Cinder Bash',  cost: 2, type: 'Attack', rarity: 'starter', target: 'enemy', art: 'hammer', dmg: 8, vuln: 2, up: { dmg: 10, vuln: 3 } },
+  bash:      { name: 'Cinder Bash',  cost: 2, type: 'Attack', rarity: 'starter', target: 'enemy', art: 'hammer', dmg: 9, vuln: 2, up: { dmg: 11, vuln: 3 } },
 
   // ---- common ----
   twinFangs: { name: 'Twin Fangs',   cost: 1, type: 'Attack', rarity: 'common', target: 'enemy', art: 'fangs',  dmg: 4, hits: 2, up: { dmg: 5 } },

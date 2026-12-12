@@ -36,7 +36,7 @@ function newRun(seed) {
   const rng = mulberry32(seed);
   G = {
     seed, rng, screen: 'map', modal: null, busy: false, selected: null,
-    hp: 72, maxHp: 72, gold: 99,
+    hp: 80, maxHp: 80, gold: 99,
     deck: STARTER_DECK.map((id) => inst(id)),
     relics: [], potions: ['fire'],
     map: genMap(rng), current: null, visited: new Set(),
@@ -150,7 +150,7 @@ function gainGold(n) {
 // ---------------- combat ----------------
 function startCombat(node) {
   const kinds = encounterFor(node.type, node.row, G.rng);
-  const scale = 1 + node.row * 0.045;
+  const scale = 1 + node.row * 0.03;
   const enemies = kinds.map((kind, i) => {
     const def = ENEMIES[kind];
     const hp = Math.round(ri(def.hp[0], def.hp[1]) * (def.tier === 'boss' || def.tier === 'elite' ? 1 : scale));
@@ -516,7 +516,7 @@ function combatHTML() {
     const targetable = G.selected !== null && e.hp > 0;
     return `<div class="fighter enemy ${e.kind === 'ashenKing' ? 'boss' : ''} ${e.hp <= 0 ? 'dead' : ''} ${targetable ? 'targetable' : ''}"
       data-enemy="${e.idx}" data-action="enemy" data-i="${e.idx}"
-      style="left:${enemyCenter(e.idx, n)}%;margin-left:${e.kind === 'ashenKing' ? -150 : -107}px">
+      style="left:${enemyCenter(e.idx, n)}%;margin-left:${e.kind === 'ashenKing' ? -138 : -107}px">
       ${e.hp > 0 ? `<div class="intent ${move.kind}">${icon(intentIcon(move), 19)} ${intentText(move, e.strength)}</div>` : ''}
       ${enemyArt(e.art)}
       <div class="nameplate"><div class="nm">${e.name}</div>
@@ -887,13 +887,13 @@ function stageShot(name) {
   if (name === 'map') {
     give(['twinFangs', 'venom', 'brace', 'flurry', 'rally']);
     G.relics = ['ironLantern', 'luckyCoin'];
-    G.gold = 164; G.hp = 54; G.stats.battles = 3;
+    G.gold = 164; G.hp = 60; G.stats.battles = 3;
     walkTo(3);
     G.screen = 'map';
   } else if (name === 'reward') {
     give(['twinFangs', 'venom', 'brace', 'flurry']);
     G.relics = ['ironLantern'];
-    G.gold = 187; G.hp = 47; G.stats.battles = 5; G.stats.elites = 1;
+    G.gold = 187; G.hp = 53; G.stats.battles = 5; G.stats.elites = 1;
     walkTo(5);
     G.reward = {
       gold: 46, relic: 'thornCrown', potion: 'heal', elite: true,
@@ -906,7 +906,7 @@ function stageShot(name) {
     G.relics = boss ? ['ironLantern', 'whetstone', 'ashCloak', 'thornCrown', 'warDrum'] : ['ironLantern', 'whetstone', 'ashCloak'];
     G.potions = ['fire', 'heal', 'energy'];
     G.gold = boss ? 231 : 142;
-    G.maxHp = 84; G.hp = boss ? 41 : 57;
+    G.maxHp = 92; G.hp = boss ? 44 : 63;
     G.stats.battles = boss ? 8 : 4;
     walkTo(boss ? 8 : 4);
     const node = nodeById(G.current);

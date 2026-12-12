@@ -76,7 +76,7 @@ export const ENEMIES = {
   },
   // ---- elites ----
   pyreChampion: {
-    name: 'Pyre Champion', art: 'champion', tier: 'elite', hp: [92, 104],
+    name: 'Pyre Champion', art: 'champion', tier: 'elite', hp: [84, 94],
     moves: [
       { kind: 'buff', strength: 2, label: 'Raises the burning standard' },
       { kind: 'attack', dmg: 14 },
@@ -85,7 +85,7 @@ export const ENEMIES = {
     ],
   },
   graveLantern: {
-    name: 'The Grave Lantern', art: 'lanternBeast', tier: 'elite', hp: [84, 96],
+    name: 'The Grave Lantern', art: 'lanternBeast', tier: 'elite', hp: [78, 88],
     moves: [
       { kind: 'debuff', vuln: 2, label: 'Its light finds your throat' },
       { kind: 'drain', dmg: 10, heal: 8 },
@@ -95,7 +95,7 @@ export const ENEMIES = {
   },
   // ---- boss ----
   ashenKing: {
-    name: 'The Ashen King', art: 'king', tier: 'boss', hp: [168, 168],
+    name: 'The Ashen King', art: 'king', tier: 'boss', hp: [156, 156],
     moves: [
       { kind: 'attack', dmg: 14 },
       { kind: 'debuff', weak: 2, vuln: 1, label: 'Decree of cinders' },
